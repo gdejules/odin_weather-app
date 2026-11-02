@@ -147,9 +147,8 @@ header {
     display: flex;
     flex-direction: column;
     width: max-content;
-    height: 100vh;
+    margin-top: 4rem;
     margin-inline: auto;
-    justify-content: center;
     align-items: center;
 }
 
