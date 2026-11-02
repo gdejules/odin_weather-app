@@ -172,7 +172,7 @@ header {
 
 .switch {
   display: inline-block;
-  width: 72px;
+  width: 60px;
   height: 34px;
   position: relative;
 }
@@ -183,14 +183,17 @@ header {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 4px 12px;
+  padding: 4px 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: darkslategray;
+  background-color: lightgray;
   border-radius: 12px;
   cursor: pointer;
-  color: #ffffff;
+  color: darkslategray;
+  span {
+    font-weight: bold;
+  }
 }
 
 .toggle-thumb::before {
@@ -201,7 +204,7 @@ header {
   left: 4px;
   bottom: 4px;
   border-radius: 8px;
-  background-color: lightslategray;
+  background-color: gray;
   transition: .4s all ease;
 }
 
@@ -209,4 +212,8 @@ header {
   opacity: 0;
   width: 0;
   height: 0;
+}
+
+.checkbox:checked + .toggle-thumb::before {
+  transform: translateX(26px);
 }
