@@ -1,41 +1,33 @@
+import { getCelciusData, getFahrenheitData } from "./weather.js";
+import { renderData } from "./render.js";
 import "./style.css";
-// import { getCelciusData, getFahrenheitData } from "./weather";
 
-// async function getWeatherData(location) {
-//     try {
-//         const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=current&key=LGXBXNA8FH8JQ63D8XXVR5TS8&contentType=json`;
-//         const response = await fetch(url);
-//         const weatherData = await response.json();
-//         console.log(weatherData);
-//     } catch (error) {
-//         console.error(error);
-//     }
-// }
-
-const locationForm = document.querySelector('#form');
+const locationForm = document.querySelector("#form");
 const locationInput = document.querySelector("#location");
 const tempSwitch = document.querySelector("#temp");
+const weatherDisplay = document.querySelector(".data-display");
 
-locationForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+locationForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    const formData = new FormData(e.target);
-    const location = formData.get('location');
-    const encodedValue = encodeURIComponent(location);
-    console.log(encodedValue);
+  const formData = new FormData(e.target);
+  const location = formData.get("location");
+  if (!location) return;
+  const encodedValue = encodeURIComponent(location);
+  console.log(encodedValue);
 
-    if(tempSwitch.checked) {
-        import("./weather.js").then(({ getFahrenheitData }) => {
-            getFahrenheitData(encodedValue);
-            console.log("fahrenheit");
-        })
-    } else {
-        import("./weather.js").then(({ getCelciusData }) => {
-            getCelciusData(encodedValue);
-            console.log("celsius");
-        })
-    }
-    // getWeatherData(encodedValue);
+  try {
+    const weatherData = tempSwitch.checked
+      ? await getFahrenheitData(encodedValue)
+      : await getCelciusData(encodedValue);
 
-    locationForm.reset();
-})
+    const report = await renderData(weatherData);
+    weatherDisplay.replaceChildren(report);
+  } catch (error) {
+    console.error(error);
+    weatherDisplay.textContent =
+      "Unable to load weather. Check the location and try again.";
+  }
+
+  locationForm.reset();
+});
