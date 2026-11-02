@@ -152,6 +152,61 @@ header {
     align-items: center;
 }
 
+#form {
+  width: calc(100vw - var(--space-3xl));
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
 #location {
-    width: 28rem;
+  width: 280px;
+  height: 34px;
+  padding: 4px 8px;
+}
+
+.submit-btn {
+  height: 34px;
+  padding: 4px 12px;
+}
+
+.switch {
+  display: inline-block;
+  width: 72px;
+  height: 34px;
+  position: relative;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: darkslategray;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.toggle-thumb::before {
+  content: "";
+  height: 26px;
+  width: 26px;
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  border-radius: 8px;
+  background-color: lightslategray;
+  transition: .4s all ease;
+}
+
+.checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
 }

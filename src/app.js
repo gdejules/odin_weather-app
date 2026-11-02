@@ -11,7 +11,7 @@ async function getWeatherData(location) {
     }
 }
 
-const locationForm = document.querySelector('#location-form');
+const locationForm = document.querySelector('#form');
 const locationInput = document.querySelector("#location");
 
 locationForm.addEventListener('submit', (e) => {
