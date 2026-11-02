@@ -9,12 +9,13 @@
 <body>
     <section class="data-input">
         <h1>What is the weather today?</h1>
-        <form action="" method="get" id="form">
-            <label for="location">
-                <input type="text" name="location" id="location"
-                    placeholder="Enter a city name e.g Denpasar">
-                <input type="submit" class="submit-btn" value="Check weather">
-            </label>
+        <div class="location-temp">
+            <form action="" method="get" id="form">
+                <label for="location">
+                    <input type="text" name="location" id="location" placeholder="Enter a city name e.g Denpasar">
+                    <input type="submit" class="submit-btn" value="Check weather">
+                </label>
+            </form>
             <label class="switch">
                 <input type="checkbox" class="checkbox" name="temp" id="temp">
                 <span class="toggle-thumb">
@@ -22,7 +23,7 @@
                     <span class="celcius">°C</span>
                 </span>
             </label>
-        </form>   
+        </div>
     </section class="data-input">
     <section class="data-display"></section>
 </body>

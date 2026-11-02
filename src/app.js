@@ -14,25 +14,25 @@ import "./style.css";
 
 const locationForm = document.querySelector('#form');
 const locationInput = document.querySelector("#location");
-const tempSwitch = document.querySelector(".switch");
+const tempSwitch = document.querySelector("#temp");
 
 locationForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
     const formData = new FormData(e.target);
     const location = formData.get('location');
-    console.log(location);
-
     const encodedValue = encodeURIComponent(location);
     console.log(encodedValue);
 
     if(tempSwitch.checked) {
         import("./weather.js").then(({ getFahrenheitData }) => {
             getFahrenheitData(encodedValue);
+            console.log("fahrenheit");
         })
     } else {
         import("./weather.js").then(({ getCelciusData }) => {
             getCelciusData(encodedValue);
+            console.log("celsius");
         })
     }
     // getWeatherData(encodedValue);

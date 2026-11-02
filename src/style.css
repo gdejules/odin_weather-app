@@ -152,11 +152,11 @@ p {
     align-items: center;
 }
 
-#form {
+.location-temp {
   width: calc(100vw - var(--space-3xl));
-  display: flex;
-  gap: 2rem;
   justify-content: center;
+  display: flex;
+  gap: 3rem;
 }
 
 #location {
