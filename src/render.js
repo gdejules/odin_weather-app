@@ -17,7 +17,7 @@ const weatherStatus = {
   wind: "Wind",
   cloudy: "Cloudy",
   "partly-cloudy-day": "Partly cloudy day",
-  "parly-cloudy-night": "Partly cloudy night",
+  "partly-cloudy-night": "Partly cloudy night",
   "clear-day": "Clear day",
   "clear-night": "Clear night",
 };
