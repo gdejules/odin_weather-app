@@ -10,6 +10,18 @@ const iconLoaders = {
   "clear-night": () => import("./assets/icons/clear-night.svg"),
 };
 
+const weatherStatus = {
+  snow: "Snow",
+  rain: "Rain",
+  fog: "Fog",
+  wind: "Wind",
+  cloudy: "Cloudy",
+  "partly-cloudy-day": "Partly cloudy day",
+  "parly-cloudy-night": "Partly cloudy night",
+  "clear-day": "Clear day",
+  "clear-night": "Clear night",
+};
+
 export async function renderData(weatherData) {
   const report = document.createElement("div");
   report.classList.add("report");
@@ -19,7 +31,10 @@ export async function renderData(weatherData) {
   iconWrapper.classList.add("main-icon");
 
   const iconText = document.createElement("span");
-  iconText.textContent = iconName ?? "Unknown conditions";
+  console.log(weatherStatus[iconName]);
+  iconText.textContent = iconName
+    ? weatherStatus[iconName]
+    : "Unknown conditions";
   report.append(iconWrapper, iconText);
 
   const loadIcon = iconLoaders[iconName];
