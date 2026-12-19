@@ -6,7 +6,7 @@ export async function getCelciusData(location) {
     console.log(weatherData);
     const dataObject = weatherData.currentConditions;
     console.log(dataObject);
-    return dataObject;
+    return weatherData;
   } catch (error) {
     console.error(error);
   }
@@ -20,7 +20,7 @@ export async function getFahrenheitData(location) {
     console.log(weatherData);
     const dataObject = weatherData.currentConditions;
     console.log(dataObject);
-    return dataObject;
+    return weatherData;
   } catch (error) {
     console.error(error);
   }

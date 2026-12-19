@@ -32,14 +32,19 @@ export async function renderData(weatherData) {
   const report = document.createElement("div");
   report.classList.add("report");
 
-  const iconName = weatherData?.icon;
+  const location = document.createElement("h2");
+  location.classList.add("location");
+  location.textContent = weatherData?.resolvedAddress;
+  console.log(weatherData.resolvedAddress);
+
+  const iconName = weatherData?.currentConditions.icon;
   const iconWrapper = document.createElement("div");
   iconWrapper.classList.add("main-icon");
 
   const iconText = document.createElement("span");
   iconText.classList.add("weather-status"); //add class for capitalize styling
   iconText.textContent = iconName ? status(iconName) : "Unknown conditions";
-  report.append(iconWrapper, iconText);
+  report.append(location, iconWrapper, iconText);
 
   const loadIcon = iconLoaders[iconName];
   if (loadIcon) {

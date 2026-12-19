@@ -222,3 +222,8 @@ p {
 /* .weather-status::first-letter {
   text-transform: uppercase;
 } */
+/* location text */
+.location {
+  text-transform: capitalize;
+  color: darkblue;
+}
