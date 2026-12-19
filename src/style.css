@@ -144,12 +144,12 @@ p {
 }
 
 .data-input {
-    display: flex;
-    flex-direction: column;
-    width: max-content;
-    margin-top: 4rem;
-    margin-inline: auto;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  margin-top: 4rem;
+  margin-inline: auto;
+  align-items: center;
 }
 
 .location-temp {
@@ -205,7 +205,7 @@ p {
   bottom: 4px;
   border-radius: 8px;
   background-color: gray;
-  transition: .4s all ease;
+  transition: 0.4s all ease;
 }
 
 .checkbox {
@@ -216,4 +216,9 @@ p {
 
 .checkbox:checked + .toggle-thumb::before {
   transform: translateX(26px);
+}
+
+/* capitalize weather status */
+.weather-status {
+  text-transform: capitalize;
 }
