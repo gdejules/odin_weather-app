@@ -218,7 +218,7 @@ p {
   transform: translateX(26px);
 }
 
-.location {
+.location-display {
   text-transform: capitalize;
   color: darkblue;
 }
@@ -233,4 +233,15 @@ p {
   border-radius: 8px;
   border: 2px solid #ffffff80;
   background-color: #f1f2f560;
+}
+
+.weather-icon {
+  width: 200px;
+  height: auto;
+}
+
+.weather-status {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: darkblue;
 }

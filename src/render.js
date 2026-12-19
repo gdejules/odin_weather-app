@@ -33,7 +33,7 @@ export async function renderData(weatherData) {
   report.classList.add("report");
 
   const location = document.createElement("h3");
-  location.classList.add("location");
+  location.classList.add("location-display");
   location.textContent = weatherData?.resolvedAddress;
   console.log(weatherData.resolvedAddress);
 
@@ -50,6 +50,7 @@ export async function renderData(weatherData) {
   if (loadIcon) {
     const iconModule = await loadIcon();
     const image = document.createElement("img");
+    image.classList.add("weather-icon");
     image.src = iconModule.default;
     image.alt = iconName.replaceAll("-", " ");
     iconWrapper.appendChild(image);
