@@ -245,3 +245,71 @@ p {
   font-weight: 600;
   color: darkblue;
 }
+
+.main-info {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.temp-text,
+.feels-text,
+.humid-text {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: darkslategray;
+}
+
+.temp-number,
+.feels-number,
+.humid-number {
+  font-family: "Signika", Arial, Helvetica, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: black;
+}
+
+.supporting-info {
+  flex: 1;
+  display: grid;
+  column-gap: 0.5rem;
+  row-gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas:
+    "temp-text temp-number"
+    "feels-text feels-number"
+    "humid-text humid-number";
+}
+
+.temp-text {
+  grid-area: temp-text;
+}
+
+.feels-text {
+  grid-area: feels-text;
+}
+
+.humid-text {
+  grid-area: humid-text;
+}
+
+.temp-number {
+  grid-area: temp-number;
+}
+
+.feels-number {
+  grid-area: feels-number;
+}
+
+.humid-number {
+  grid-area: humid-number;
+}
+
+.status-info {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: center;
+}
