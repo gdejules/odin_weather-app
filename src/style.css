@@ -219,6 +219,6 @@ p {
 }
 
 /* capitalize weather status */
-.weather-status {
-  text-transform: capitalize;
-}
+/* .weather-status::first-letter {
+  text-transform: uppercase;
+} */

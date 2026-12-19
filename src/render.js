@@ -23,8 +23,9 @@ const iconLoaders = {
 // };
 
 function status(icon) {
-  icon.replaceAll("-", " ");
-  return icon;
+  const status = icon.replaceAll("-", " ");
+  const capitalizedStatus = status.charAt(0).toUpperCase() + status.slice(1);
+  return capitalizedStatus;
 }
 
 export async function renderData(weatherData) {
