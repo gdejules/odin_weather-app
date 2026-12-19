@@ -218,12 +218,19 @@ p {
   transform: translateX(26px);
 }
 
-/* capitalize weather status */
-/* .weather-status::first-letter {
-  text-transform: uppercase;
-} */
-/* location text */
 .location {
   text-transform: capitalize;
   color: darkblue;
+}
+
+.report {
+  width: 800px;
+  height: min-content;
+  padding: 1rem 2rem;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 2px solid #ffffff80;
+  background-color: #f1f2f560;
 }

@@ -32,7 +32,7 @@ export async function renderData(weatherData) {
   const report = document.createElement("div");
   report.classList.add("report");
 
-  const location = document.createElement("h2");
+  const location = document.createElement("h3");
   location.classList.add("location");
   location.textContent = weatherData?.resolvedAddress;
   console.log(weatherData.resolvedAddress);
