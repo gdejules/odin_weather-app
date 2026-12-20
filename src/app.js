@@ -5,7 +5,7 @@ import "./style.css";
 const locationForm = document.querySelector("#form");
 const tempSwitch = document.querySelector("#temp");
 const weatherDisplay = document.querySelector(".data-display");
-let locationInput = " ";
+let locationInput;
 
 locationForm.addEventListener("submit", async (e) => {
   e.preventDefault();
