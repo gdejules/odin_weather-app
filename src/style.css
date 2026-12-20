@@ -99,6 +99,8 @@ body {
   background-color: #f1f2f1;
   margin: 0;
   overflow-x: hidden;
+  display: block;
+  gap: 2rem;
 }
 
 h1,
@@ -114,7 +116,7 @@ h1 {
   font-weight: 500;
   font-size: var(--step-2);
   line-height: 1.5;
-  color: darkslategray;
+  color: #6262ee;
 }
 
 h2 {
@@ -146,6 +148,7 @@ p {
 .data-input {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
   width: max-content;
   margin-top: 4rem;
   margin-inline: auto;
@@ -153,10 +156,25 @@ p {
 }
 
 .location-temp {
-  width: calc(100vw - var(--space-3xl));
+  width: max-content;
+  margin: 0 auto;
   justify-content: center;
   display: flex;
-  gap: 3rem;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.temp-unit-switch {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 0 0 4px;
+  align-items: center;
+}
+
+.switch-guide {
+  font-weight: 300;
+  width: max-content;
+  color: darkslategray;
 }
 
 #location {
@@ -168,12 +186,17 @@ p {
 .submit-btn {
   height: 34px;
   padding: 4px 12px;
+  background-color: #4949ec;
+  color: #f1f2f1;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 0;
 }
 
 .switch {
   display: inline-block;
-  width: 60px;
-  height: 34px;
+  width: 66px;
+  height: 28px;
   position: relative;
 }
 
@@ -183,14 +206,14 @@ p {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 4px 8px;
+  padding: 8px 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: lightgray;
-  border-radius: 12px;
+  background-color: lightsteelblue;
+  border-radius: 40px;
   cursor: pointer;
-  color: darkslategray;
+  color: darkblue;
   span {
     font-weight: bold;
   }
@@ -198,13 +221,13 @@ p {
 
 .toggle-thumb::before {
   content: "";
-  height: 26px;
-  width: 26px;
+  height: 20px;
+  width: 32px;
   position: absolute;
   left: 4px;
   bottom: 4px;
-  border-radius: 8px;
-  background-color: gray;
+  border-radius: 24px;
+  background-color: #6262ee;
   transition: 0.4s all ease;
 }
 

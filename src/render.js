@@ -1,3 +1,5 @@
+const tempSwitch = document.querySelector("#temp");
+
 const iconLoaders = {
   snow: () => import("./assets/icons/snow.svg"),
   rain: () => import("./assets/icons/rain.svg"),
@@ -54,21 +56,21 @@ export async function renderData(weatherData) {
 
   const temp = document.createElement("div");
   temp.classList.add("temp-number");
-  temp.textContent = weatherData.currentConditions.temp;
+  temp.textContent = `${weatherData.currentConditions.temp}${tempSwitch.checked ? "°F" : "°C"}`;
   const tempText = document.createElement("span");
   tempText.textContent = "Temperature";
   tempText.classList.add("temp-text");
 
   const feelsLike = document.createElement("div");
   feelsLike.classList.add("feels-number");
-  feelsLike.textContent = weatherData.currentConditions.feelslike;
+  feelsLike.textContent = `${weatherData.currentConditions.feelslike}${tempSwitch.checked ? "°F" : "°C"}`;
   const feelsText = document.createElement("span");
   feelsText.textContent = "Feels like";
   feelsText.classList.add("feels-text");
 
   const humid = document.createElement("div");
   humid.classList.add("humid-number");
-  humid.textContent = weatherData.currentConditions.humidity;
+  humid.textContent = `${weatherData.currentConditions.humidity}%`;
   const humidityText = document.createElement("span");
   humidityText.textContent = "Humidity";
   humidityText.classList.add("humid-text");
