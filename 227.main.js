@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkodin_weather_app=self.webpackChunkodin_weather_app||[]).push([[227],{227(e,p,a){e.exports=a.p+"c33ef66438b2725bead5.svg"}}]);
