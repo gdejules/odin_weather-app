@@ -12,18 +12,6 @@ const iconLoaders = {
   "clear-night": () => import("./assets/icons/clear-night.svg"),
 };
 
-// const weatherStatus = {
-//   snow: "Snow",
-//   rain: "Rain",
-//   fog: "Fog",
-//   wind: "Wind",
-//   cloudy: "Cloudy",
-//   "partly-cloudy-day": "Partly cloudy day",
-//   "partly-cloudy-night": "Partly cloudy night",
-//   "clear-day": "Clear day",
-//   "clear-night": "Clear night",
-// };
-
 function status(icon) {
   const status = icon.replaceAll("-", " ");
   const capitalizedStatus = status.charAt(0).toUpperCase() + status.slice(1);
@@ -43,14 +31,13 @@ export async function renderData(weatherData) {
   const location = document.createElement("h3");
   location.classList.add("location-display");
   location.textContent = weatherData?.resolvedAddress;
-  console.log(weatherData.resolvedAddress);
 
   const iconName = weatherData?.currentConditions.icon;
   const iconWrapper = document.createElement("div");
   iconWrapper.classList.add("main-icon");
 
   const iconText = document.createElement("span");
-  iconText.classList.add("weather-status"); //add class for capitalize styling
+  iconText.classList.add("weather-status");
   iconText.textContent = iconName ? status(iconName) : "Unknown conditions";
   mainInfo.append(iconWrapper, iconText);
 

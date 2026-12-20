@@ -12,11 +12,10 @@ locationForm.addEventListener("submit", async (e) => {
 
   const formData = new FormData(e.target);
   const location = formData.get("location");
-  console.log(location);
+
   if (!location) return;
   const encodedValue = encodeURIComponent(location);
   locationInput = encodedValue;
-  console.log(locationInput);
 
   try {
     const weatherData = tempSwitch.checked
