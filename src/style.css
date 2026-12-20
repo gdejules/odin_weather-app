@@ -246,16 +246,22 @@ p {
   color: darkblue;
 }
 
-.report {
+.report,
+.loading {
   width: 800px;
-  height: min-content;
+  height: 360px;
   padding: 1rem 2rem;
   margin: 1rem auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   border-radius: 8px;
   border: 2px solid #ffffff80;
   background-color: #f1f2f560;
+}
+
+.loading {
+  align-items: center;
 }
 
 .weather-icon {
@@ -335,4 +341,35 @@ p {
   flex-direction: row;
   gap: 2rem;
   align-items: center;
+}
+
+.loading-text {
+  color: darkgray;
+}
+
+.progress-container {
+  width: 200px;
+  height: 16px;
+  border-radius: 40px;
+  background-color: transparent;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #6262ee, #a023da);
+
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  opacity: 0;
+
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.progress-bar.is-loading {
+  opacity: 1;
 }

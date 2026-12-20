@@ -7,8 +7,35 @@ const tempSwitch = document.querySelector("#temp");
 const weatherDisplay = document.querySelector(".data-display");
 let locationInput;
 
+// loading components
+const loadingAnim = document.createElement("div");
+loadingAnim.classList.add("loading");
+const loadingText = document.createElement("p");
+loadingText.classList.add("loading-text");
+loadingText.textContent = "Loading weather report...";
+const loadingProg = document.createElement("div");
+loadingProg.classList.add("progress-container");
+const progBar = document.createElement("div");
+progBar.id = "progress-bar";
+progBar.classList.add("progress-bar");
+loadingProg.append(progBar);
+loadingAnim.append(loadingText, loadingProg);
+
 locationForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  weatherDisplay.replaceChildren(loadingAnim);
+  const bar = document.getElementById("progress-bar");
+  let progress = 0.05;
+
+  bar.style.setProperty("--progress", progress);
+  bar.classList.add("is-loading");
+
+  const trickleInterval = setInterval(() => {
+    const remaining = 0.9 - progress;
+    progress += remaining * 0.15;
+    bar.style.setProperty("--progress", progress.toFixed(3));
+  }, 250);
 
   const formData = new FormData(e.target);
   const location = formData.get("location");
@@ -28,6 +55,16 @@ locationForm.addEventListener("submit", async (e) => {
     console.error(error);
     weatherDisplay.textContent =
       "Unable to load weather. Check the location and try again.";
+  } finally {
+    clearInterval(trickleInterval);
+    bar.style.setProperty("--progress", 1);
+
+    setTimeout(() => {
+      bar.classList.remove("is-loading");
+      setTimeout(() => {
+        bar.style.setProperty("--progress", 0);
+      }, 300);
+    }, 350);
   }
 
   locationForm.reset();
