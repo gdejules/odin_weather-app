@@ -41,6 +41,13 @@ export async function renderData(weatherData) {
   iconText.textContent = iconName ? status(iconName) : "Unknown conditions";
   mainInfo.append(iconWrapper, iconText);
 
+  const time = document.createElement("div");
+  time.classList.add("time-data");
+  time.textContent = `${weatherData.timezone}`;
+  const timeText = document.createElement("span");
+  timeText.textContent = "Timezone";
+  timeText.classList.add("time-text");
+
   const temp = document.createElement("div");
   temp.classList.add("temp-number");
   temp.textContent = `${weatherData.currentConditions.temp}${tempSwitch.checked ? "°F" : "°C"}`;
@@ -62,7 +69,16 @@ export async function renderData(weatherData) {
   humidityText.textContent = "Humidity";
   humidityText.classList.add("humid-text");
 
-  suppInfo.append(temp, tempText, feelsLike, feelsText, humid, humidityText);
+  suppInfo.append(
+    time,
+    timeText,
+    temp,
+    tempText,
+    feelsLike,
+    feelsText,
+    humid,
+    humidityText,
+  );
 
   statusInfo.append(mainInfo, suppInfo);
 
